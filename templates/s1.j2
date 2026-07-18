@@ -1,0 +1,14 @@
+vlan 101
+name control_data_plane
+exit
+interface gigabitEthernet 0/1
+switchport mode access
+switchport access vlan 101
+interface gigabitEthernet 1/1
+switchport mode access
+switchport access vlan 101
+exit
+access-list 10 permit 172.31.27.0 0.0.0.15
+access-list 10 permit {{ devasc_net }} {{ devasc_wildcard }}
+line vty 0 4
+access-class 10 in

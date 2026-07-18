@@ -1,0 +1,13 @@
+router ospf 1 vrf control-data
+network 172.16.1.0 0.0.0.255 area 0
+network 172.31.27.32 0.0.0.15 area 0
+default-information originate
+exit
+ip route vrf control-data 0.0.0.0 0.0.0.0 gigabitEthernet 0/3
+ip nat inside source list 1 interface GigabitEthernet0/3 vrf control-data overload
+access-list 1 permit 172.16.1.0 0.0.0.255
+access-list 1 permit 172.31.27.32 0.0.0.15
+access-list 10 permit 172.31.27.0 0.0.0.15
+access-list 10 permit {{ devasc_net }} {{ devasc_wildcard }}
+line vty 0 4
+access-class 10 in
