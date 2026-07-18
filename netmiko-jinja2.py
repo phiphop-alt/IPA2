@@ -11,7 +11,6 @@ s1_device = {
     "username": "admin",
     "use_keys": True,
     "key_file": KEY_PATH,
-    "disabled_algorithms": {"pubkeys": ["rsa-sha2-256", "rsa-sha2-512"]},
 }
 
 r1_device = {
@@ -20,7 +19,6 @@ r1_device = {
     "username": "admin",
     "use_keys": True,
     "key_file": KEY_PATH,
-    "disabled_algorithms": {"pubkeys": ["rsa-sha2-256", "rsa-sha2-512"]},
 }
 
 r2_device = {
@@ -29,7 +27,6 @@ r2_device = {
     "username": "admin",
     "use_keys": True,
     "key_file": KEY_PATH,
-    "disabled_algorithms": {"pubkeys": ["rsa-sha2-256", "rsa-sha2-512"]},
 }
 
 def deploy_config(device_info, config_commands, device_name):
