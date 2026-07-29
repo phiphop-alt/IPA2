@@ -36,23 +36,43 @@ def check_router_status(device_info, device_name):
         print(f" Device Uptime: {uptime}\n")
         
         int_desc_output = net_connect.send_command("show interfaces description")
-        
-        print(f"{'Interface':<20} {'Status':<10} {'Protocol':<10}")
-        print(f"{'-'*20} {'-'*10} {'-'*10}")
-        
+
         lines = int_desc_output.splitlines()
-        
-        interface_regex = r"^([A-Za-z0-9\/\.]+)\s+(up)\s+(up)"
-        
-        active_count = 0
+
+        interface_regex = r"^([A-Za-z0-9\/\.]+)\s+(\S+(?:\s+\S+)*)\s+(\S+)"
+
+        active = []
+        inactive = []
+
         for line in lines:
             match = re.search(interface_regex, line.strip())
             if match:
-                interface_name = match.group(1)
+                interface = match.group(1)
                 status = match.group(2)
                 protocol = match.group(3)
-                print(f"{interface_name:<20} {status:<10} {protocol:<10}")
-                active_count += 1
+
+                if status == "up" and protocol == "up":
+                    active.append((interface, status, protocol))
+                else:
+                    inactive.append((interface, status, protocol))
+
+        print("\nActive Interfaces")
+        print(f"{'Interface':<20} {'Status':<10} {'Protocol':<10}")
+        print("-"*45)
+
+        for i in active:
+            print(f"{i[0]:<20} {i[1]:<10} {i[2]:<10}")
+
+        print("\nInactive Interfaces")
+        print(f"{'Interface':<20} {'Status':<20} {'Protocol':<10}")
+        print("-"*55)
+
+        for i in inactive:
+            print(f"{i[0]:<20} {i[1]:<20} {i[2]:<10}")
+
+        print("\nSummary")
+        print(f"Active Interfaces   : {len(active)}")
+        print(f"Inactive Interfaces : {len(inactive)}")
                 
         if active_count == 0:
             print("No active interfaces found.")
